@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FET | Make:able Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E2A5A; --teal:#17A398; --purple:#8B4FC9; --magenta:#E0447C; --orange:#F49D2C; --red:#D7263D; --green:#2E9E5B;
+  --bg:#FFFFFF; --surface:#F6F4EF; --surface2:#ECE8DF; --ink:#1E2A5A; --ink-soft:#4A5378; --line:#D9D4C7;
+  --hero-bg:#1E2A5A; --hero-ink:#FFFFFF; --hero-soft:#C9CFE6;
+  --pm:#8B4FC9; --ur:#E0447C; --ld:#17A398; --vc:#C9790F;
+  --pm-tint:#F1E8FA; --ur-tint:#FCE7EF; --ld-tint:#E1F5F3; --vc-tint:#FDF0DC;
+  --radius-lg:18px; --radius-sm:8px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121830; --surface:#1B2344; --surface2:#242E55; --ink:#EEF0F8; --ink-soft:#AEB5D3; --line:#34406E;
+    --hero-bg:#0C1126; --hero-ink:#FFFFFF; --hero-soft:#AEB5D3;
+    --pm:#B88AF0; --ur:#F27AA3; --ld:#3FC9BC; --vc:#F6B04D;
+    --pm-tint:#2C2350; --ur-tint:#3A2140; --ld-tint:#163A44; --vc-tint:#3A2E1C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121830; --surface:#1B2344; --surface2:#242E55; --ink:#EEF0F8; --ink-soft:#AEB5D3; --line:#34406E;
+  --hero-bg:#0C1126; --hero-ink:#FFFFFF; --hero-soft:#AEB5D3;
+  --pm:#B88AF0; --ur:#F27AA3; --ld:#3FC9BC; --vc:#F6B04D;
+  --pm-tint:#2C2350; --ur-tint:#3A2140; --ld-tint:#163A44; --vc-tint:#3A2E1C;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero-bg)}
+h1,h2,h3,h4{font-weight:600;line-height:1.2;margin:0 0 .5em}
+h2{font-size:1.75rem}
+h3{font-size:1.2rem}
+h4{font-size:1rem}
+p{margin:0 0 .8em;max-width:72ch}
+a{color:inherit}
+strong{font-weight:600}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:36px 0 28px}
+.school{color:var(--hero-soft);font-size:.9rem;margin-bottom:10px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:700;letter-spacing:-.01em;margin-bottom:.2em}
+.hero h1 .colon{color:var(--teal)}
+.hero .sub{color:var(--hero-soft);font-size:1.1rem;max-width:56ch}
+.next{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.next-box{background:rgba(255,255,255,.08);border-left:4px solid var(--orange);padding:10px 16px;border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.next-box b{font-weight:600}
+.btn{display:inline-block;background:var(--orange);color:#1E2A5A;border:0;border-radius:999px;padding:10px 20px;font-weight:600;text-decoration:none}
+
+.picker{margin-top:26px}
+.picker p{color:var(--hero-soft);margin-bottom:8px;font-size:.95rem}
+.roles-row{display:flex;flex-wrap:wrap;gap:8px}
+.rbtn{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;font-weight:500;font-size:.95rem}
+.rbtn .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.rbtn[aria-pressed="true"]{background:#fff;color:#1E2A5A;border-color:#fff}
+
+/* nav */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;padding:14px 14px 12px;font-weight:500;color:var(--ink-soft);border-bottom:3px solid transparent}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--orange)}
+
+main{padding:32px 0 60px}
+.view{display:none}
+.view.on{display:block}
+section+section{margin-top:44px}
+.lede{color:var(--ink-soft);font-size:1.05rem}
+
+/* timeline */
+.track{position:relative;margin:26px 0 8px;padding:0 4px}
+.stops{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:relative}
+.stop{background:var(--surface);border-radius:var(--radius-sm);padding:12px 12px 10px;border-top:5px solid var(--line);text-decoration:none;color:var(--ink);display:block}
+.stop.done{border-top-color:var(--green)}
+.stop.now{border-top-color:var(--orange);background:var(--surface2)}
+.stop .wk{font-weight:600;font-size:.85rem;color:var(--ink-soft)}
+.stop .nm{font-weight:600;line-height:1.25;margin:2px 0 4px}
+.stop .dt{font-size:.8rem;color:var(--ink-soft)}
+.stop .bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.stop .bar i{display:block;height:100%;background:var(--green);width:0}
+.redline{position:absolute;top:-10px;bottom:-10px;width:3px;background:var(--red);border-radius:2px;pointer-events:none}
+.redline span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.75rem;font-weight:600;color:var(--red)}
+.legend{font-size:.85rem;color:var(--ink-soft);margin-top:14px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.panel{background:var(--surface);border-radius:var(--radius-lg);padding:18px 20px}
+.panel h3{margin-bottom:.35em}
+.panel p:last-child{margin-bottom:0}
+
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tscroll{overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--surface2)}
+
+/* tags */
+.tag{display:inline-block;font-size:.75rem;font-weight:600;border-radius:999px;padding:1px 9px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.tag.solo{background:var(--navy);color:#fff}
+.tag.team{background:var(--teal);color:#fff}
+.tag.pair{background:var(--purple);color:#fff}
+.tag.class{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+:root[data-theme="dark"] .tag.solo{background:#EEF0F8;color:#1E2A5A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.solo{background:#EEF0F8;color:#1E2A5A}}
+
+/* roles */
+.rolecard{border-radius:var(--radius-lg);padding:20px 22px;border-left:8px solid}
+.rolecard.pm{background:var(--pm-tint);border-color:var(--pm)}
+.rolecard.ur{background:var(--ur-tint);border-color:var(--ur)}
+.rolecard.ld{background:var(--ld-tint);border-color:var(--ld)}
+.rolecard.vc{background:var(--vc-tint);border-color:var(--vc)}
+.rolecard h3{font-size:1.35rem;margin-bottom:.1em}
+.rolecard .one{font-weight:500;margin-bottom:.8em}
+.rolecard ul{margin:.2em 0 .8em;padding-left:1.2em}
+.rolecard .not{font-size:.92rem;color:var(--ink-soft)}
+.rolecard .backup{font-size:.92rem}
+
+/* weeks */
+.wkchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.wkchip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:500}
+.wkchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.wkhead{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+.wkhead h2{font-size:2rem;margin-bottom:.15em}
+.meta{color:var(--ink-soft)}
+.facts{margin:14px 0 0;padding:0;list-style:none}
+.facts li{padding:6px 0;border-bottom:1px solid var(--line)}
+.facts li b{font-weight:600}
+.faith{background:var(--navy);color:#fff;border-radius:var(--radius-lg);padding:18px 20px}
+.faith .lens{color:var(--orange);font-weight:600;font-size:.9rem}
+.faith blockquote{margin:.4em 0;font-size:1.05rem;line-height:1.5}
+.faith .ref{color:#C9CFE6;font-size:.9rem}
+.faith .q{margin-top:10px;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;font-size:.95rem}
+
+.ms{margin-top:22px}
+.ms label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.ms input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none}
+
+.days{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.day{border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.day.today{border:3px solid var(--orange)}
+.dayhead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 20px;background:var(--surface)}
+.dayhead .dl{font-weight:700;font-size:1.05rem}
+.dayhead .dd{color:var(--ink-soft);font-size:.9rem}
+.dayhead .tt{font-weight:600;font-size:1.05rem;flex-basis:100%}
+.today-flag{background:var(--orange);color:#1E2A5A;font-weight:600;font-size:.75rem;border-radius:999px;padding:1px 10px}
+.daybody{padding:14px 20px 18px}
+.steps{list-style:none;margin:0 0 14px;padding:0}
+.steps li{padding:6px 0;display:flex;gap:10px}
+.steps .min{flex:none;width:52px;color:var(--ink-soft);font-size:.85rem;padding-top:2px}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task{border-radius:var(--radius-sm);padding:10px 12px;border-left:5px solid;transition:opacity .2s}
+.task b{display:block;font-weight:600;font-size:.85rem;margin-bottom:2px}
+.task.pm{background:var(--pm-tint);border-color:var(--pm)}
+.task.ur{background:var(--ur-tint);border-color:var(--ur)}
+.task.ld{background:var(--ld-tint);border-color:var(--ld)}
+.task.vc{background:var(--vc-tint);border-color:var(--vc)}
+.done-when{margin-top:12px;font-size:.92rem}
+.done-when b{font-weight:600}
+body[data-role="pm"] .task:not(.pm),
+body[data-role="ur"] .task:not(.ur),
+body[data-role="ld"] .task:not(.ld),
+body[data-role="vc"] .task:not(.vc),
+body[data-role="urvc"] .task.pm, body[data-role="urvc"] .task.ld{opacity:.32}
+body[data-role="pm"] .task.pm, body[data-role="ur"] .task.ur, body[data-role="ld"] .task.ld,
+body[data-role="vc"] .task.vc, body[data-role="urvc"] .task.ur, body[data-role="urvc"] .task.vc{box-shadow:0 0 0 2px currentColor inset}
+
+details{background:var(--surface);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details[open] summary{margin-bottom:8px}
+.ol{padding-left:1.3em}
+.ol li{margin-bottom:.5em}
+.small{font-size:.88rem;color:var(--ink-soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.85rem;color:var(--ink-soft)}
+
+@media (max-width:760px){
+  .stops{grid-template-columns:repeat(3,1fr)}
+  .wkhead{grid-template-columns:1fr}
+  .tasks{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav.tabs,.picker,.wkchips{display:none}.view{display:block!important}}
+
+.stops{grid-template-columns:repeat(7,1fr)}
+@media (max-width:760px){.stops{grid-template-columns:repeat(3,1fr)}}
+.picker{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.picker label{color:var(--hero-soft);font-size:.95rem}
+.picker select{font:inherit;font-weight:500;color:#1E2A5A;background:#fff;border:0;border-radius:999px;padding:9px 38px 9px 16px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#1E2A5A 50%),linear-gradient(135deg,#1E2A5A 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.picker .swatch{width:14px;height:14px;border-radius:50%;display:inline-block;background:transparent;border:2px solid rgba(255,255,255,.5)}
+.theme{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--surface);border-radius:var(--radius-lg);padding:20px 22px;margin-bottom:26px}
+.theme .roof{width:84px;height:84px}
+.theme h3{font-size:1.5rem;margin-bottom:.2em}
+.theme p{margin-bottom:.4em}
+.theme .vs{font-size:.92rem;color:var(--ink-soft)}
+.truth{display:inline-block;background:var(--orange);color:#1E2A5A;font-weight:600;border-radius:var(--radius-sm);padding:4px 12px;margin:6px 0 8px}
+.faith .story{font-size:.95rem;color:#E4E8F5;margin:4px 0 8px}
+.faith .live{margin-top:8px;font-size:.95rem}
+.ef{margin-top:10px;font-size:.92rem;background:var(--surface);border-radius:var(--radius-sm);padding:8px 12px}
+.ef b{font-weight:600}
+.mentor{border-left:4px solid var(--purple);padding-left:10px}
+.career{border-top:6px solid var(--teal);background:var(--surface);border-radius:var(--radius-lg);padding:20px 22px}
+.career:nth-child(2){border-top-color:var(--magenta)}
+.career:nth-child(3){border-top-color:var(--purple)}
+.career h3{font-size:1.35rem}
+.career h4{margin:1em 0 .3em}
+.career ul{padding-left:1.2em;margin:.2em 0}
+.pay{font-size:1.6rem;font-weight:700;line-height:1.1}
+.pay small{display:block;font-size:.85rem;font-weight:400;color:var(--ink-soft)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.up details{background:var(--surface)}
+.up table{font-size:.9rem}
+.btn.alt{background:var(--teal);color:#fff}
+main.wrap{padding-top:32px;padding-bottom:60px}
+</style>
+</head>
+<body data-role="all">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="school">Creekside Christian Academy &nbsp;|&nbsp; Foundations of Engineering &amp; Technology</div>
+    <h1>Make<span class="colon">:</span>able Challenge</h1>
+    <p class="sub">Design, 3D print and test an assistive device for a real person, then tell the story in a 2–4 minute video. Weeks 7–13 of From Sketch to Solution.</p>
+    <div class="next">
+      <div class="next-box" id="nextBox">Loading today’s plan…</div>
+      <a class="btn" href="#weeks" id="goToday">Open today’s plan</a>
+    </div>
+    <div class="picker">
+      <label for="roleSel">My role</label>
+      <span class="swatch" id="roleSwatch" aria-hidden="true"></span>
+      <select id="roleSel"></select>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#hub">Unit hub</a>
+    <a href="#roles">Team roles</a>
+    <a href="#weeks">Weekly plans</a>
+    <a href="#early">Early finishers</a>
+    <a href="#checkin">Friday check-in</a>
+    <a href="#rubrics">Rubrics</a>
+    <a href="#careers">Careers</a>
+    <a href="#missed">Missed class</a>
+    <a href="#teacher">Teacher notes</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- HUB -->
+<div class="view" id="v-hub">
+  <section>
+    <div class="theme" id="themeBox"></div>
+    <h2>Where your team should be</h2>
+    <p class="lede">Each stop is one week. A stop turns green when your team checks off every milestone for that week. The red line is today.</p>
+    <div class="track">
+      <div class="stops" id="stops"></div>
+      <div class="redline" id="redline" hidden><span>Today</span></div>
+    </div>
+    <p class="legend">Week 9 is one class (Mon, Dec 14). No class Dec 15–18 (exams) or Dec 21–Jan 5 (Christmas break). Re-entry is Wed, Jan 6. No school Mon, Jan 18.</p>
+  </section>
+
+  <section>
+    <h2>How this unit works</h2>
+    <div class="grid2">
+      <div class="panel"><h3>Every class: stand-up</h3><p>The Project Manager runs a 3-minute stand-up at the bell: what we finished, who does what today, and who is stuck.</p></div>
+      <div class="panel"><h3>Your own workbook</h3><p>Everyone keeps their own Make:able workbook in Google Classroom. Team decisions go in every workbook. <span class="tag solo">Solo</span> steps are in your own words and graded on you.</p></div>
+      <div class="panel"><h3>Every Friday: check-in</h3><p>Fill out your own Weekly Check-in form: your role work, one problem and one fix, your next job, your team’s milestones and the devotion reflection.</p></div>
+      <div class="panel"><h3>Print days</h3><p>The Project Manager hands in the STL file and a slicer screenshot by the end of class on hand-in days. Mrs. Wright prints overnight on the two P1S printers.</p></div>
+      <div class="panel"><h3>Done early?</h3><p>Open the Early finishers tab. There’s always a next step that makes your design or your story better.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the tags mean</h2>
+    <div class="tscroll"><table>
+      <tr><th>Tag</th><th>Who works</th><th>How it’s graded</th></tr>
+      <tr><td><span class="tag solo">Solo</span></td><td>You, on your own, even when you sit with your team.</td><td>On you alone: quizzes, your sketches, your workbook entries, your check-in, your part of the design review.</td></tr>
+      <tr><td><span class="tag team">Team</span></td><td>Your whole team, with each person doing their role task.</td><td>Team score on the PrintLab rubric. Your role task counts in your participation grade.</td></tr>
+      <tr><td><span class="tag pair">Teams pair</span></td><td>Two teams together for a critique: Team 1 with Team 2, Team 3 with Team 4.</td><td>Participation.</td></tr>
+      <tr><td><span class="tag class">Class</span></td><td>Everyone together: toolkit video or faith connection.</td><td>Participation.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>The Make:able toolkit, week by week</h2>
+    <p class="lede">The online toolkit and the workbook follow the same eight sections. Open the toolkit at <a href="https://www.makeablechallenge.com/toolkit" target="_blank" rel="noopener">makeablechallenge.com/toolkit</a>.</p>
+    <div class="tscroll"><table>
+      <tr><th>Toolkit section</th><th>Workbook pages</th><th>Week</th></tr>
+      <tr><td>01 Introduction</td><td>3</td><td>7</td></tr>
+      <tr><td>02 Get Inspired</td><td>4</td><td>7</td></tr>
+      <tr><td>03 Skill Building</td><td>5 (self-rating only; you built these skills in Weeks 2–6)</td><td>7</td></tr>
+      <tr><td>04 Develop Empathy, including Frame the Challenge</td><td>6–8</td><td>7–8</td></tr>
+      <tr><td>05 Idea Generation</td><td>9–11</td><td>8</td></tr>
+      <tr><td>06 Prototype</td><td>12–14</td><td>8</td></tr>
+      <tr><td>07 Test + Iterate</td><td>15–19</td><td>9–12</td></tr>
+      <tr><td>08 Share Your Story</td><td>20–23</td><td>12–13</td></tr>
+    </table></div>
+  </section>
+</div>
+
+<!-- ROLES -->
+<div class="view" id="v-roles">
+  <section>
+    <h2>Team roles</h2>
+    <p class="lede">The workbook names three roles. Our teams of four add a User Researcher, so every person owns one part of the project every day. Your team chooses roles on Monday, Nov 30, using your skill ratings from workbook page 5.</p>
+    <div class="grid2" id="roleCards" style="margin-top:20px"></div>
+  </section>
+  <section>
+    <h2>Three-person teams</h2>
+    <div class="panel">
+      <p>Combine <strong>User Researcher</strong> and <strong>Video Creator</strong> into one role: <strong>Researcher &amp; Storyteller</strong>. Both jobs face the end user, so one person owns the end user’s story from interview to final video.</p>
+      <p>One adjustment: during interviews and tests, the Project Manager films so the Researcher &amp; Storyteller can focus on the end user. Choose “Researcher &amp; Storyteller” under My role to see both sets of tasks.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Every person, every week</h2>
+    <div class="grid2">
+      <div class="panel"><h3>Sketch your own ideas</h3><p>Everyone sketches in Week 8. Your ideas are graded on you.</p></div>
+      <div class="panel"><h3>Model in Fusion</h3><p>Everyone builds at least one feature variation in Weeks 8 and 11. The Lead Designer merges the best ones.</p></div>
+      <div class="panel"><h3>Speak for your part</h3><p>Everyone presents in the Week 10 design review and answers a question at the showcase.</p></div>
+      <div class="panel"><h3>Keep your own workbook</h3><p>Every page, in your own words, with your own photos and sketches.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- WEEKS -->
+<div class="view" id="v-weeks">
+  <div class="wkchips" id="wkChips" role="group" aria-label="Choose a week"></div>
+  <div id="weekOut"></div>
+</div>
+
+<!-- EARLY FINISHERS -->
+<div class="view" id="v-early">
+  <section>
+    <h2>Early finishers</h2>
+    <p class="lede">Finished your role task and your Solo step? Check with your Project Manager first: if a teammate is behind, help them (hands off their keyboard). If the team is on track, pick from this week’s list.</p>
+    <div id="earlyOut" class="stack" style="margin-top:18px"></div>
+  </section>
+  <section>
+    <h2>Any week</h2>
+    <div class="grid2">
+      <div class="panel"><h3>Watch a real team</h3><p>The HUB at Union University posts videos of past Make:able teams, from middle schoolers to college students. <a href="https://hub.uu.edu/makeable" target="_blank" rel="noopener">hub.uu.edu/makeable</a></p></div>
+      <div class="panel"><h3>Stretch in Fusion</h3><p>Do a Reinforce or Stretch prompt from the Fusion Fundamentals workbook you haven’t tried yet.</p></div>
+      <div class="panel"><h3>Explore a career</h3><p>Read one career on the Careers tab and write down one question you’d ask someone who does that job.</p></div>
+      <div class="panel"><h3>Shoot B-roll</h3><p>Ask your Video Creator what footage the story still needs: hands sketching, the printer running, close-ups of parts.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- CHECK-IN -->
+<div class="view" id="v-checkin">
+  <section>
+    <h2>Friday Weekly Check-in</h2>
+    <p class="lede">Due the last class day of each week. Everyone fills out their own, even though you work as a team. Week 9 (Dec 14) is covered in your Week 10 check-in.</p>
+    <p id="formLink"></p>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel"><h3>1. My role work</h3><p>Name your role and list what you personally made this week, with one piece of evidence: a photo, file name, workbook page or clip.</p></div>
+      <div class="panel"><h3>2. One problem, one fix</h3><p>Something that went wrong (a print, a model, an interview, a team issue) and what you did or will try next.</p></div>
+      <div class="panel"><h3>3. Next week, my job</h3><p>Look at next week’s plan for your role and write your first task.</p></div>
+      <div class="panel"><h3>4. Team milestones</h3><p>Check which of this week’s milestones your team finished. If one slipped, write the catch-up plan.</p></div>
+      <div class="panel"><h3>5. Devotion reflection</h3><p>Answer this week’s “Think about it” question in 2–3 complete sentences.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>How to answer the reflection</h2>
+    <ol class="ol">
+      <li><strong>What happened:</strong> something real from your team’s work this week.</li>
+      <li><strong>The connection:</strong> what the verse or Daily Truth says about it.</li>
+      <li><strong>Next step (optional):</strong> what you’ll do because of it.</li>
+    </ol>
+    <p><strong>Example:</strong> “During our interview I wanted to jump straight to our idea, but our end user kept talking about how tired her hands get by the afternoon. This week’s Daily Truth is ‘Love listens first,’ and Matthew 22:39 says to love my neighbor as myself. Next week I’m going to check every idea against what she told us.”</p>
+  </section>
+  <section>
+    <h2>Weekly devotions</h2>
+    <div id="devos"></div>
+  </section>
+</div>
+
+<!-- RUBRICS -->
+<div class="view" id="v-rubrics">
+  <section>
+    <h2>Which rubric, which week</h2>
+    <div class="tscroll"><table>
+      <tr><th>Week</th><th>Graded work</th><th>Solo or team</th><th>Rubric</th></tr>
+      <tr><td>Every week</td><td>Participation</td><td><span class="tag solo">Solo</span></td><td>Weekly Participation (below)</td></tr>
+      <tr><td>7</td><td>Empathy plan quiz</td><td><span class="tag solo">Solo</span></td><td>Answer key</td></tr>
+      <tr><td>8</td><td>Concept and v1 test</td><td><span class="tag solo">Solo</span> written test + <span class="tag team">Team</span> v1</td><td>PrintLab: framing opportunities, generating ideas, designing concepts</td></tr>
+      <tr><td>9</td><td>Semester 1 final</td><td><span class="tag solo">Solo</span></td><td>Written exam on the exam schedule</td></tr>
+      <tr><td>10</td><td>Design review</td><td><span class="tag solo">Solo</span> score for each speaker</td><td>Design Review (below)</td></tr>
+      <tr><td>11</td><td>Iteration quiz</td><td><span class="tag solo">Solo</span></td><td>Answer key</td></tr>
+      <tr><td>12</td><td>Final prototype test</td><td><span class="tag solo">Solo</span> written test + <span class="tag team">Team</span> prototype</td><td>PrintLab: making a product</td></tr>
+      <tr><td>13</td><td>Submission test + File 1.4.6</td><td><span class="tag team">Team</span> + <span class="tag solo">Solo</span></td><td>PrintLab: all six dimensions; File 1.4.6</td></tr>
+    </table></div>
+    <p class="small" style="margin-top:10px">Scores turn into grades the same way on every rubric: 3 (Meets) is proficient and equals 85%. 4 equals 100%.</p>
+  </section>
+  <section>
+    <h2>PrintLab Design Thinking rubric</h2>
+    <p class="lede">Six dimensions, 1 to 4 points each. Here is what a 3 (Meets) looks like.</p>
+    <div class="tscroll"><table>
+      <tr><th>Dimension</th><th>Week</th><th>A 3 means you…</th></tr>
+      <tr><td>Develop empathy</td><td>7</td><td>Listed your end user’s daily challenges and specific physical and emotional pain points.</td></tr>
+      <tr><td>Framing opportunities</td><td>8</td><td>Framed a specific challenge from your empathy evidence, not from guesses.</td></tr>
+      <tr><td>Generating ideas</td><td>8</td><td>Produced a wide range of ideas and ranked them by importance or impact.</td></tr>
+      <tr><td>Designing concepts</td><td>8</td><td>Developed several visual concepts whose features clearly link to your end user’s needs.</td></tr>
+      <tr><td>Making a product</td><td>12</td><td>Made a prototype that mostly works for your end user, improved through testing.</td></tr>
+      <tr><td>Telling the story</td><td>13</td><td>Documented the journey with clear explanations and visuals that show how you met the need.</td></tr>
+    </table></div>
+  </section>
+  <section>
+    <h2>Weekly Participation rubric</h2>
+    <p class="lede">Scored on you every week, 5 criteria, 20 points. Your role tasks count here.</p>
+    <div class="tscroll"><table>
+      <tr><th>Criterion</th><th>3 Meets</th><th>4 Exceeds</th></tr>
+      <tr><td>Prepared</td><td>Ready most days.</td><td>Ready at the bell every day with workbook and software open.</td></tr>
+      <tr><td>Effort and focus</td><td>On task most of the time.</td><td>Uses work time well every day and keeps going when stuck.</td></tr>
+      <tr><td>Collaboration and respect</td><td>Works well with others most of the time.</td><td>Helps teammates, gives kind and useful critique, shares work fairly.</td></tr>
+      <tr><td>Safety and equipment</td><td>Follows rules; cleans up with a reminder.</td><td>Follows safety rules, handles equipment carefully, cleans up unasked.</td></tr>
+      <tr><td>Reflection and documentation</td><td>Workbook is current; reflection is on topic.</td><td>Workbook is current and the reflection is thoughtful and specific.</td></tr>
+    </table></div>
+  </section>
+  <section>
+    <h2>Design Review rubric (Week 10)</h2>
+    <p class="lede">Each person is scored. Every member speaks.</p>
+    <div class="tscroll"><table>
+      <tr><th>Criterion</th><th>3 Meets</th></tr>
+      <tr><td>Evidence from testing</td><td>The test log shows tests with observations and names a clear problem.</td></tr>
+      <tr><td>Clear explanation</td><td>Explains the end user, the need and v1 clearly, with minor gaps.</td></tr>
+      <tr><td>Models and drawings</td><td>Shows two of these three and explains how they connect: sketches, Fusion model, printed v1.</td></tr>
+      <tr><td>Next steps</td><td>Gives specific next steps tied to the test.</td></tr>
+      <tr><td>Team and delivery</td><td>Most members speak; the team stays near the time limit.</td></tr>
+    </table></div>
+  </section>
+</div>
+
+<!-- CAREERS -->
+<div class="view" id="v-careers">
+  <section>
+    <h2>Careers where CAD is the main job</h2>
+    <p class="lede">The Fusion models, orthographic drawings and renders you’re making for your end user are daily work in these three careers.</p>
+    <div class="stack" style="margin-top:18px">
+      <article class="career">
+        <h3>Mechanical Drafter (CAD Technician)</h3>
+        <p><strong>What they do:</strong> Drafters turn an engineer’s idea into exact CAD models and technical drawings that a factory can build from: every dimension, hole, fastener and material called out. When you modeled a part from an orthographic drawing in Week 6 and generated drawings in Fusion, you did this job.</p>
+        <h4>A day in the life</h4>
+        <ul>
+          <li>Pick up a marked-up sketch from an engineer: a bracket needs a new mounting hole.</li>
+          <li>Update the 3D model, then check it still fits in the full assembly.</li>
+          <li>Produce the drawing set: top, front, right and section views with dimensions.</li>
+          <li>Walk the drawing over to the machine shop and answer their questions.</li>
+          <li>Fix one drawing the shop says is unclear, and release the final version.</li>
+        </ul>
+        <h4>Salary range</h4>
+        <p class="pay">About $71,550<small>Middle pay nationally. Most earn between about $48,360 and $106,580. BLS, mechanical drafters, May 2025.</small></p>
+        <h4>Education</h4>
+        <p>Usually a diploma, certificate or associate degree in drafting from a technical college. A portfolio of clean drawings matters.</p>
+        <h4>Georgia schools</h4>
+        <ul>
+          <li><strong>Gwinnett Technical College</strong> (Lawrenceville, Alpharetta–North Fulton): Drafting Technology diploma</li>
+          <li><strong>Chattahoochee Technical College</strong> (North Metro campus, mostly online): Architectural and Engineering Drawing Technology diploma and A.A.S.</li>
+        </ul>
+      </article>
+      <article class="career">
+        <h3>Industrial Designer</h3>
+        <p><strong>What they do:</strong> Industrial designers decide how a product looks, feels in the hand and works for the person using it, from kitchen tools to medical devices. They sketch, build rough models, then refine the design in CAD and render it. Your empathy work, rough model and Fusion render follow the same path.</p>
+        <h4>A day in the life</h4>
+        <ul>
+          <li>Watch users try a grip prototype and take notes on where it hurts.</li>
+          <li>Sketch ten quick variations, then pick three with the team.</li>
+          <li>Model the chosen shape in CAD and 3D print it overnight.</li>
+          <li>Meet with an engineer about whether the part can be molded affordably.</li>
+          <li>Render the final design for a client presentation.</li>
+        </ul>
+        <h4>Salary range</h4>
+        <p class="pay">About $83,910<small>Middle pay nationally. Most earn between about $53,460 and $139,770. BLS, commercial and industrial designers, May 2025.</small></p>
+        <h4>Education</h4>
+        <p>A bachelor’s degree is typical. Studios hire from your portfolio, so save your sketches, models and renders.</p>
+        <h4>Georgia schools</h4>
+        <ul>
+          <li><strong>Georgia Tech</strong> (Atlanta): B.S. in Industrial Design</li>
+          <li><strong>SCAD</strong> (Savannah): B.F.A. in Industrial Design</li>
+        </ul>
+      </article>
+      <article class="career">
+        <h3>Mechanical Design Engineer</h3>
+        <p><strong>What they do:</strong> Mechanical engineers design things that move or carry loads, such as joints, mechanisms, prosthetic devices and machines. Design engineers spend much of the day in CAD, then use math and testing to prove the design works. Your test logs and v1-to-v3 changes are this job in miniature.</p>
+        <h4>A day in the life</h4>
+        <ul>
+          <li>Model a hinge assembly in CAD and set up its joints.</li>
+          <li>Run a strength calculation or simulation on the weakest part.</li>
+          <li>Review a failed prototype with the test technician and decide what to change.</li>
+          <li>Update the model and drawings, then order the next prototype.</li>
+          <li>Present results and next steps at the team design review.</li>
+        </ul>
+        <h4>Salary range</h4>
+        <p class="pay">About $104,110<small>Middle pay nationally. Most earn between about $73,990 and $164,340. BLS, mechanical engineers, May 2025.</small></p>
+        <h4>Education</h4>
+        <p>A bachelor’s degree in engineering.</p>
+        <h4>Schools with related degrees</h4>
+        <ul>
+          <li><strong>Georgia Tech</strong> (Atlanta), <strong>Kennesaw State</strong> (Marietta), <strong>Georgia Southern</strong> (Statesboro), <strong>Mercer</strong> (Macon) and <strong>UGA</strong> (Athens): mechanical engineering</li>
+          <li><strong>Union University</strong> (Jackson, Tennessee): B.S. in Engineering with a mechanical concentration, at a Christian university whose engineering department runs Make:able projects</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>Start exploring now</h2>
+    <div class="grid2">
+      <div class="panel"><h3>Build your portfolio</h3><p>Save your best orthographic drawing, your Fusion render and photos of each prototype from this unit.</p></div>
+      <div class="panel"><h3>Dual enrollment</h3><p>Take college courses for credit while in high school. Look up approved courses on GAfutures and talk with your counselor.</p></div>
+      <div class="panel"><h3>Ask a mentor</h3><p>If our Union University mentors join us, ask what they model in CAD for their classes and projects.</p></div>
+      <div class="panel"><h3>Keep using Fusion</h3><p>Your school Fusion account works after the unit ends. Model one thing from home each month.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- MISSED -->
+<div class="view" id="v-missed">
+  <section>
+    <h2>Missed class? How to catch up</h2>
+    <div class="grid2">
+      <div class="panel"><h3>1. Ask your Project Manager</h3><p>Get the 1-minute version of what the team finished and what your next role task is.</p></div>
+      <div class="panel"><h3>2. Update your workbook</h3><p>Copy the team’s decisions from a teammate’s workbook into yours.</p></div>
+      <div class="panel"><h3>3. Do the Solo step</h3><p>Every day has a Solo step. Do it first. That’s the part graded on you.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Your team keeps going without you</h2>
+    <p>Each role has a backup who covers for one day: <strong>Project Manager ↔ Video Creator</strong> and <strong>User Researcher ↔ Lead Designer</strong>. Leave your files in the team folder so your backup can find them.</p>
+  </section>
+  <section>
+    <h2>Due dates when you were absent</h2>
+    <div class="tscroll"><table>
+      <tr><th>Item</th><th>What to do</th></tr>
+      <tr><td>Solo steps (sketches, insights, feature variation)</td><td>Finish them within one class day after you return.</td></tr>
+      <tr><td>Quizzes and written tests</td><td>Take it on your first day back.</td></tr>
+      <tr><td>Friday Weekly Check-in</td><td>Fill it out on your first day back, covering the week you missed.</td></tr>
+      <tr><td>Design review (Week 10)</td><td>Present your part to Mrs. Wright on your first day back, using the team’s slides and test log.</td></tr>
+      <tr><td>Team deliverables</td><td>No change; your team submits on time. Your backup covered your role task.</td></tr>
+    </table></div>
+  </section>
+</div>
+
+<!-- TEACHER -->
+<div class="view" id="v-teacher">
+  <section>
+    <h2>Teacher notes</h2>
+    <div class="grid2">
+      <div class="panel"><h3>Roles on Nov 30</h3><p>You assign teams; teams choose roles from their page 5 ratings. Approve before roles are written in. Steer the strongest Fusion student to Lead Designer, not Project Manager.</p></div>
+      <div class="panel"><h3>Team conferences</h3><p>Two minutes per team during Monday stand-up. If a role is stuck for a week, swap roles or narrow the prototype to one core function.</p></div>
+      <div class="panel"><h3>Print schedule</h3><p>Hand-ins: v1 Fri Dec 11 (weekend print, test Dec 14), v2 Mon Jan 11, v3 Thu Jan 14. No more than two teams on one printer per night.</p></div>
+      <div class="panel"><h3>Consent and contact</h3><p>Project Managers track consent forms. All end-user contact goes through you. Video Creators film only people whose consent is on file.</p></div>
+      <div class="panel"><h3>Union University mentors</h3><p>If confirmed, the best touchpoints are the Week 8 v1 model (screenshots), the Week 10 design review (video call or recorded) and the Week 12 render. Day cards mark these “if mentors are confirmed.”</p></div>
+      <div class="panel"><h3>Calendar</h3><p>Dates and class lengths live in <code>CONFIG</code> and <code>WEEKS</code> at the top of the script. The unit now ends Fri, Jan 29.</p></div>
+      <div class="panel"><h3>Check-in form</h3><p>Run <code>createCheckinForm</code> in the Apps Script file, then paste the form’s link into <code>CONFIG.checkinFormUrl</code> so the Friday check-in tab shows a button.</p></div>
+    </div>
+  </section>
+  <section class="up">
+    <h2>Unit plan: From Sketch to Solution</h2>
+    <p class="lede">5-step unit plan, updated for the 13-week calendar. Weeks 1–6 are unchanged.</p>
+    <details open><summary>Unit overview</summary>
+      <p><strong>Teacher:</strong> Stacy Wright &nbsp;|&nbsp; <strong>Course:</strong> Foundations of Engineering &amp; Technology (21.42500) &nbsp;|&nbsp; <strong>Grades:</strong> 9–12</p>
+      <p><strong>Timeframe:</strong> 13 instructional weeks, Oct 12, 2026 to Jan 29, 2027. Thanksgiving week off; Week 9 is one class (Dec 14); Christmas break Dec 21–Jan 5; no school Jan 18. About 230 minutes per full week.</p>
+      <p>Students learn to communicate designs with orthographic and isometric drawings, understand how slicers and 3D printers turn a model into an object, and build parametric models in Fusion. They then work in teams to design, print, test and improve an assistive device for a real end user and submit it to the Make:able Challenge. Faith is integrated each week through the Creation, Fall, Redemption and Restoration framework, with the Make:able weeks following the “Through the Roof” theme (Mark 2:1–12).</p>
+    </details>
+    <details><summary>Step 1: What do we want students to know and be able to do?</summary>
+      <h4>Overarching concepts</h4>
+      <ul>
+        <li>Conceptual, mathematical and physical models are used throughout the engineering design process to evaluate and improve a design.</li>
+        <li>Sketches and technical drawings (orthographic and isometric) are a shared language for showing how something is made.</li>
+        <li>Additive manufacturing turns a digital model into a physical object; slicer settings trade strength, print time and material.</li>
+        <li>Parametric CAD captures design intent so a model can be measured, changed and shared.</li>
+        <li>Human-centered design starts with empathy for a real person and improves through testing and iteration.</li>
+      </ul>
+      <h4>Biblical integration objectives</h4>
+      <ul>
+        <li><strong>Creation:</strong> People are made in God’s image to create and to steward, and skill is a gift (Genesis 1:27; Exodus 31:3).</li>
+        <li><strong>Fall:</strong> Respond to failed prints, waste and flawed first designs with wisdom and humility (Luke 14:28; Proverbs 27:17; Proverbs 14:23).</li>
+        <li><strong>Redemption:</strong> Careful work is service to the Lord, and we count others more significant than ourselves (Colossians 3:23; Philippians 2:3–4; Proverbs 15:22).</li>
+        <li><strong>Restoration:</strong> Design to serve a neighbor in need, like the four friends who carried theirs through the roof (Mark 2:1–12; Matthew 22:39; Galatians 6:2; Proverbs 31:8).</li>
+      </ul>
+      <h4>Standards addressed (STEM-FET 21.42500, abbreviated)</h4>
+      <div class="tscroll"><table id="stdTable"></table></div>
+      <p class="small">Standard 12.4 (emerging technologies such as AI) is not addressed in this unit.</p>
+    </details>
+    <details><summary>Step 2: How do we know if they have learned it?</summary>
+      <ul>
+        <li><strong>Team evidence:</strong> a complete Make:able entry: a 3D printed prototype that went through at least two iterations, a Fusion model with a share link, a high-resolution render, a bill of materials and assembly instructions if the product has several parts, signed consent forms, and a 2–4 minute video.</li>
+        <li><strong>Individual evidence:</strong> each student’s own Make:able workbook, sketching test, File 1.4.4 design brief, Fusion skills check, File 1.4.5, weekly quizzes and written tests, Week 10 design review score, and File 1.4.6.</li>
+        <li><strong>Rubrics:</strong> File 1.4.4 rubric (Week 5); PrintLab Design Thinking rubric (Weeks 7, 8, 12, 13); FET rubric packet for the Fusion skills check (Week 6), design review (Week 10) and weekly participation.</li>
+        <li><strong>Proficiency:</strong> the team entry scores Meets (3 of 4) or higher on each of the six PrintLab dimensions. Individual assessments are proficient at 80% or higher.</li>
+        <li><strong>Grading:</strong> two grades per week: participation (20%) and a quiz (20%), test (40%) or exam (20%). The semester 1 final is the written exam on the exam schedule; Dec 14 participation rolls into Week 10.</li>
+      </ul>
+    </details>
+    <details><summary>Step 3: Bite-size concepts and skills</summary>
+      <div class="tscroll"><table>
+        <tr><th>Students should know</th><th>DOK</th><th>Assessment</th></tr>
+        <tr><td>Orthographic and isometric projection conventions; annotated sketch versus technical drawing</td><td>2</td><td>Sketching test (Week 1)</td></tr>
+        <tr><td>Conceptual, mathematical and physical models and how each is used to evaluate a design</td><td>2</td><td>File 1.4.5; File 1.4.4 (Weeks 5–6)</td></tr>
+        <tr><td>How FDM printing works and how orientation, layer height, infill and supports affect strength, time and material</td><td>2</td><td>Slicer settings sheet; printing quiz (Week 2)</td></tr>
+        <tr><td>Area, surface area and volume and their link to material use</td><td>1</td><td>File 1.4.3; File 1.4.4 (Weeks 2, 5)</td></tr>
+        <tr><td>Parametric CAD vocabulary and workflow</td><td>1–2</td><td>Fusion quizzes (Weeks 3–4); skills check (Week 6)</td></tr>
+        <tr><td>The Make:able design process: empathy, framing, ideation, prototyping, iteration, storytelling</td><td>2</td><td>Workbook; empathy plan quiz (Week 7)</td></tr>
+        <tr><td>How faith shapes why and how we design: image of God, stewardship, service to a neighbor</td><td>2</td><td>Weekly reflection (participation)</td></tr>
+      </table></div>
+      <div class="tscroll" style="margin-top:12px"><table>
+        <tr><th>Students should be able to</th><th>DOK</th><th>Assessment</th></tr>
+        <tr><td>Produce sketches, orthographic drawings and isometric drawings of an object</td><td>2</td><td>Sketching test (Week 1); skills check (Week 6)</td></tr>
+        <tr><td>Prepare and slice an STL and run a print on the P1S</td><td>2</td><td>Slicer sheet (Week 2); Brick Ring print (Week 4)</td></tr>
+        <tr><td>Model parts in Fusion and verify volume against hand calculations</td><td>3</td><td>Carabiner; File 1.4.4 (Week 5)</td></tr>
+        <tr><td>Build an assembly with joints and generate drawings from a model</td><td>2</td><td>Pizza Cutter; skills check (Week 6)</td></tr>
+        <tr><td>Develop empathy, frame a challenge, and generate and choose ideas for a real end user</td><td>3</td><td>Workbook; concept and v1 test (Weeks 7–8)</td></tr>
+        <tr><td>Design, print, test and improve a prototype using evidence from the end user</td><td>3–4</td><td>Test logs; design review; iteration quiz; final prototype test (Weeks 9–12)</td></tr>
+        <tr><td>Communicate the design journey in a 2–4 minute video, render and share link</td><td>3</td><td>Submission test; File 1.4.6 (Week 13)</td></tr>
+        <tr><td>Collaborate in a team, give critique with humility and use shared equipment responsibly</td><td>2</td><td>Weekly participation</td></tr>
+      </table></div>
+    </details>
+    <details><summary>Step 4: Lessons and checkpoints</summary>
+      <div class="tscroll"><table id="step4"></table></div>
+    </details>
+    <details><summary>Step 5: What do we do when they don’t learn it?</summary>
+      <ul>
+        <li><strong>In the moment:</strong> coach during studio time and stop the room for a 5-minute demo when several students stall on the same step.</li>
+        <li><strong>Peer help:</strong> early finishers help a teammate or another team, hands off the keyboard (Proverbs 27:17).</li>
+        <li><strong>Retake path:</strong> corrected resubmission of a quiz, test or file with a short note on what changed, within one week.</li>
+        <li><strong>Failed prints:</strong> reprint without penalty; the student records why it failed and what changes.</li>
+        <li><strong>Teams behind:</strong> Monday team conference, swap roles if a job is stuck, and narrow the prototype to one core function.</li>
+        <li><strong>Schedule slack:</strong> Make:able submissions close May 15, 2027, so Week 13 can slide later if needed.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Creekside Christian Academy &nbsp;|&nbsp; FET 21.42500 &nbsp;|&nbsp; Make:able unit hub, draft 2</p>
+    <p>Make:able Challenge, toolkit, workbook and Design Thinking Assessment Rubric by PrintLab and Autodesk, makeablechallenge.com.</p>
+    <p>Salary data: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025.</p>
+    <p>Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const CONFIG = {
+  minutes: {1:50, 2:50, 3:40, 4:40, 5:50},   // Mon, Tue, Fri 50; Wed, Thu 40
+  checkinFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScKNIhdZDbStA4ELQyPxbMSNKESl0RAgkensydKhwmJms1uPQ/viewform"                          // paste the Google Form link here
+};
+
+const THEME = {
+  title:"Through the Roof",
+  verse:"And when they could not get near him because of the crowd, they removed the roof above him, and when they had made an opening, they let down the bed on which the paralytic lay.",
+  ref:"Mark 2:4 (ESV)",
+  intro:"Four friends knew a man who couldn’t walk. When the crowd blocked the door, they didn’t give up: they carried him up, dug through the roof and lowered him to Jesus. That’s engineering done out of love, and it’s our story for the next seven weeks."
+};
+
+const ROLES = {
+  pm:{name:"Project Manager", one:"Keeps the team on time and on track.",
+      owns:["The timeline and the 3-minute stand-up each class","The consent-form tracker and the submission checklist","The team test log during every test","Print hand-ins: STL file, slicer screenshot, print time and grams"],
+      not:"You don’t do everyone’s work or boss people around. You make sure the work gets done and nobody is idle.",
+      backup:"Backup: Video Creator"},
+  ur:{name:"User Researcher", one:"Speaks for the end user in every decision.",
+      owns:["Disability research and interview questions","The Summary of Experience and insights","Running tests with the end user","Checking every idea and change against the end user’s needs"],
+      not:"You don’t decide what the end user wants. You find out and bring back evidence.",
+      backup:"Backup: Lead Designer"},
+  ld:{name:"Lead Designer", one:"Owns the measurements and the Fusion model.",
+      owns:["Measurements and dimensioned orthographic sketches","The main Fusion file: v1, v2 and v3","Merging teammates’ feature variations","The render and the Fusion share link"],
+      not:"You don’t model alone. Everyone builds a variation; you decide with the team what goes into the main file.",
+      backup:"Backup: User Researcher"},
+  vc:{name:"Video Creator", one:"Captures the story from the first day.",
+      owns:["The documentation strategy and team footage folder","Filming every phase: research, sketches, tests","The storyboard and shot list","Editing the 2–4 minute video"],
+      not:"You don’t wait until Week 12 to start. A video without footage from earlier weeks can’t show the journey.",
+      backup:"Backup: Project Manager"}
+};
+const ROLE_OPTS=[["all","Show all roles",""],["pm","Project Manager","var(--pm)"],["ur","User Researcher","var(--ur)"],["ld","Lead Designer","var(--ld)"],["vc","Video Creator","var(--vc)"],["urvc","Researcher & Storyteller (3-person teams)","linear-gradient(90deg,var(--ur) 50%,var(--vc) 50%)"]];
+const MODE = {solo:"Solo", team:"Team", pair:"Teams pair", class:"Class"};
+
+const WEEKS = [
+{n:7, title:"Meet Your End User", range:"Nov 30 – Dec 4", start:"2026-11-30", end:"2026-12-04",
+ toolkit:"01 Introduction, 02 Get Inspired, 03 Skill Building (self-rating), 04 Develop Empathy", pages:"3–6",
+ graded:[["solo","Participation"],["solo","Empathy plan quiz (Quiz)"]],
+ faith:{lens:"Redemption", truth:"Love listens first.", story:"The four friends knew their friend, knew what he couldn’t do, and knew what he needed (Mark 2:1–3).", verse:"And a second is like it: You shall love your neighbor as yourself.", ref:"Matthew 22:39 (ESV)", q:"Who is the neighbor we are designing for? How do we listen before we design anything?", live:"Ask one person this week a real question about their day, and just listen."},
+ ms:["Team name, roles and timeline on page 3","End user chosen","Case studies and “Why 3D printing” on page 4","Empathy plan and documentation strategy on page 6","Plan critiqued by another team and revised","Every teammate’s consent form is in"],
+ early:["Watch two team videos on the Union University HUB Make:able page. Note how the team got to know their person and what they finally gave them.","Watch a fourth case study in the Get Inspired toolkit and add it to your notes.","Write three more interview questions that ask about feelings, not just tasks."],
+ days:[
+  {date:"2026-11-30", t:"Launch and choose roles", steps:[["class",10,"Watch the Welcome video in the Introduction toolkit."],["solo",10,"Open your own workbook in Google Classroom. Rate yourself on the eight skills on page 5. Be honest: this decides roles."],["team",25,"Read the Team roles tab, compare ratings, choose roles and a team name. Everyone writes them on page 3."]],
+   r:{pm:"Fill in the Timeline on page 3 using the week dates on this site. Start the consent-form tracker.",
+      ur:"Read “Identify an End User” in the toolkit. List two or three people the team could design for.",
+      ld:"Sign in to Fusion, create the team project in the Data Panel and invite your teammates.",
+      vc:"Create the team’s shared footage folder. Film a 20-second team intro (only teammates with consent on file)."},
+   early:"Watch two team videos at <a href=\"https://hub.uu.edu/makeable\" target=\"_blank\" rel=\"noopener\">hub.uu.edu/makeable</a>. Write down how each team got to know their person and what they gave them.",
+   done:"Page 3 has the team name, roles and a timeline in every workbook."},
+  {date:"2026-12-01", t:"Choose your end user and get inspired", steps:[["team",15,"Choose your end user. Write who they are and their daily challenge on page 3."],["class",5,"Watch the Get Inspired toolkit overview video."],["solo",20,"Each person watches a different case study and writes that box on page 4 in their own words."],["team",5,"Share. Add one line from each teammate’s case study to your other boxes."]],
+   r:{pm:"Write the “Why 3D printing for assistive technology?” box. Tell Mrs. Wright your end user and how the team can reach them.",
+      ur:"Case study 1: What problem did the team find, and how did they learn about it?",
+      ld:"Case study 2: What was printed, how many parts, and how does it attach or move?",
+      vc:"Case study 3: How did the video tell the story? Note one shot you want to copy."},
+   done:"End user chosen; page 4 filled in."},
+  {date:"2026-12-02", t:"Plan how you’ll build empathy", steps:[["class",5,"Watch the Develop Empathy toolkit overview video."],["solo",10,"Research your end user’s disability. Add two facts and where you found them on page 6."],["team",20,"Go through Methods, Tips and Gallery. Choose your empathy methods and fill in the Plan on page 6."]],
+   r:{pm:"Fill in When + Where. Work out with Mrs. Wright when and how the team will meet the end user.",
+      ur:"Write 8–10 open interview questions. No yes-or-no questions.",
+      ld:"Plan the observation: which tasks to watch, what to measure (hand size, grip, reach, heights) and which tools you need.",
+      vc:"Write the Documentation Strategy: what you’ll film, photograph and record, and whose permission you need."},
+   done:"Methods, plan and documentation strategy on page 6."},
+  {date:"2026-12-03", t:"Critique, revise and simulate", steps:[["pair",15,"Team 1 meets Team 2; Team 3 meets Team 4. Explain your plan; the other team looks for holes. Each role critiques the matching part of the other plan."],["team",20,"Revise your plan, then run a short simulation so you start to feel the challenge yourselves."]],
+   r:{pm:"Critique their schedule: is it realistic? Then fix your own When + Where.",
+      ur:"Critique their interview questions. Then rewrite your two weakest.",
+      ld:"Critique their observation plan. Add one measurement your team forgot.",
+      vc:"Critique their documentation plan. Then film B-roll of your simulation."},
+   done:"Plan revised; simulation done and noted."},
+  {date:"2026-12-04", t:"Quiz, faith connection and check-in", steps:[["solo",20,"Empathy plan quiz."],["class",7,"Faith connection: Love listens first."],["team",10,"Final plan check. Confirm the interview or observation time."],["solo",8,"Friday check-in."]],
+   r:{pm:"Confirm the empathy meeting date with Mrs. Wright and post it in the team folder.",
+      ur:"Print or save the final interview questions.",
+      ld:"Gather measuring tools: ruler, calipers, tape measure.",
+      vc:"Charge devices and test audio in a quiet room."},
+   done:"Quiz taken, check-in submitted, empathy meeting set. Carry out the plan as scheduled; bring notes, photos and recordings on Monday."}
+ ]},
+{n:8, title:"Ideas and v1", range:"Dec 7 – 11", start:"2026-12-07", end:"2026-12-11",
+ toolkit:"04 Develop Empathy (Frame the Challenge), 05 Idea Generation, 06 Prototype", pages:"7–14",
+ graded:[["solo","Participation"],["solo","Concept and v1 test: written part"],["team","Concept and v1 test: criteria, key idea, v1 file (Test)"]],
+ faith:{lens:"Redemption", truth:"The best idea serves someone else.", story:"The crowd blocked the door. The friends didn’t argue about whose plan was best; they looked for any way to get their friend to Jesus, and found the roof (Mark 2:4).", verse:"Do nothing from selfish ambition or conceit, but in humility count others more significant than yourselves. Let each of you look not only to his own interests, but also to the interests of others.", ref:"Philippians 2:3–4 (ESV)", q:"How do we choose the idea that serves our end user, not the idea that makes us look best?", live:"In the dot vote, champion the idea that best serves your end user, even if it isn’t yours."},
+ ms:["Four insights and the Summary of Experience on page 7","One How Might We question and six initial criteria on page 8","Six or more sketched ideas from every teammate","Key idea chosen and criteria ranked on pages 10–11","Rough model and dimensioned sketch","v1 STL and slicer screenshot handed in Friday"],
+ early:["Sketch five “wild” ideas: no limits on cost or size. One of them may hold a usable detail.","Model a second concept in Fusion so the team can compare.","Check your v1 for print problems: overhangs, thin walls, the face that sits on the bed."],
+ days:[
+  {date:"2026-12-07", t:"Insights and the challenge", steps:[["team",10,"Lay out everything from your empathy work: notes, photos, recordings."],["solo",10,"Each person writes one insight on page 7, then copies teammates’ insights so every workbook has four."],["solo",5,"Each person writes three “How might we…” questions."],["team",20,"Vote on one How Might We question. Write six initial design criteria on page 8."]],
+   r:{pm:"Run the vote and keep time.",
+      ur:"Lead the Summary of Experience on page 7; everyone writes it in their own words.",
+      ld:"Turn criteria into numbers where you can: “fits a hand 70–90 mm wide,” “weighs under 100 g.”",
+      vc:"Photograph the insight and How Might We notes for the video."},
+   done:"Pages 7 and 8 complete in every workbook."},
+  {date:"2026-12-08", t:"Go wide: lots of ideas", steps:[["class",5,"Watch the Idea Generation intro video."],["solo",20,"Icon sketching: at least six quick ideas each. No details, no erasing. These sketches are graded on you."],["team",20,"Share ideas, brainstorm more as a group, then dot vote."]],
+   r:{pm:"Count the team’s ideas. Goal: 20 or more.",
+      ur:"Check the top-voted ideas against the four insights. Which ones solve the real problem?",
+      ld:"For each top idea, note whether it can print in one overnight run without heavy supports.",
+      vc:"Film hands sketching and the dot vote."},
+   done:"Six or more sketches from each person; dot vote done."},
+  {date:"2026-12-09", t:"Narrow down and start a rough model", steps:[["team",15,"Pick the key idea. Rank refined criteria on the priority diagram (page 11). Describe The Key Idea on page 10."],["class",5,"Watch the Prototype toolkit overview video."],["team",15,"Build a quick rough model from cardboard, foam or clay. Does the size feel right in your hand?"]],
+   r:{pm:"Write the Summary of Ideas on page 10 and the prototyping methods on page 12.",
+      ur:"Test the rough model against the criteria. Which ones does it miss?",
+      ld:"Draw a dimensioned orthographic sketch (top, front, right) of the key idea from the rough model.",
+      vc:"Film the rough model in use. Start a shot list."},
+   done:"Key idea, ranked criteria, rough model and dimensioned sketch."},
+  {date:"2026-12-10", t:"Build v1 in Fusion", steps:[["solo",35,"Everyone works in Fusion at the same time, each on their own piece, all in the team project."]],
+   r:{pm:"Model a small test section (a grip or clip), slice it and record print time and grams. Tell the team the time limit.",
+      ur:"Model one feature variation the team can compare, such as a different grip shape.",
+      ld:"Build the main v1 body from the dimensioned sketch.",
+      vc:"Screen-record two short clips of the Lead Designer modeling, then model a second feature variation."},
+   mentor:"If mentors are confirmed: the Lead Designer sends Mrs. Wright two screenshots of v1 for mentor feedback.",
+   done:"v1 body exists in Fusion; at least two variations modeled."},
+  {date:"2026-12-11", t:"Finish v1 and test", steps:[["solo",20,"Concept and v1 test (written part)."],["team",10,"Merge the best variation into v1. Export the STL and slice it."],["class",7,"Faith connection: The best idea serves someone else."],["solo",8,"Friday check-in."]],
+   r:{pm:"Hand in the v1 STL and slicer screenshot before the bell. Mrs. Wright prints over the weekend.",
+      ur:"Lead the Prototype Description and three Key Features on page 14; everyone writes them.",
+      ld:"Final check before export: no gaps, sensible wall thickness, a flat face on the bed.",
+      vc:"Back up all footage to the team folder with clear file names."},
+   done:"v1 handed in; page 14 drafted."}
+ ]},
+{n:9, title:"Test v1", range:"Mon, Dec 14 only", start:"2026-12-14", end:"2026-12-18",
+ toolkit:"07 Test + Iterate", pages:"15–16",
+ graded:[["solo","Semester 1 final: written exam on the exam schedule"],["solo","Dec 14 participation counts in Week 10"]],
+ faith:{lens:"Restoration", truth:"We carry each other.", story:"Before anyone dug through a roof, four friends picked up their friend’s mat and carried him there together (Mark 2:3).", verse:"Bear one another’s burdens, and so fulfill the law of Christ.", ref:"Galatians 6:2 (ESV)", q:"What burden is our design meant to lighten, and did v1 actually lighten it?", live:"Over break, carry something for someone without being asked."},
+ ms:["Test methods and pass/fail criteria on page 15","v1 tested and logged as Iteration 1 on page 16","Footage and files backed up before break"],
+ early:["Make a table comparing three measured dimensions of the print with the Fusion model.","Write the first draft of your Design Review talking points for January."],
+ days:[
+  {date:"2026-12-14", t:"Test v1 (last class before break)", steps:[["class",5,"Watch the Test + Iterate toolkit overview video."],["team",10,"Choose test methods on page 15. Write what “passing” means for each criterion."],["solo",5,"During testing, each person writes what they see before the team talks."],["team",25,"Run the tests and log results as Iteration 1 on page 16."]],
+   r:{pm:"Keep the team test log: criterion, result, evidence. Everyone copies it into their workbook.",
+      ur:"Run the test with the end user. Ask what they would change.",
+      ld:"Measure the print against the model. Note fit problems and print defects.",
+      vc:"Film the test. Get the end user’s reaction on camera if they agree. Back up everything before you leave."},
+   done:"Test log complete; files backed up. Next class is Wed, Jan 6."}
+ ]},
+{n:10, title:"Design Review", range:"Jan 6 – 8", start:"2027-01-06", end:"2027-01-08",
+ toolkit:"07 Test + Iterate", pages:"16",
+ graded:[["solo","Participation (includes Dec 14)"],["solo","Design review: scored for each speaker (Test)"]],
+ faith:{lens:"Redemption", truth:"Feedback is a gift.", story:"The front door didn’t work. Going through the roof meant listening to each other and changing the plan (Mark 2:4).", verse:"Without counsel plans fail, but with many advisers they succeed.", ref:"Proverbs 15:22 (ESV)", q:"Which piece of feedback from the design review was hardest to hear, and what will you do with it?", live:"Thank one person this week for honest feedback."},
+ ms:["Each person’s part of the design review prepared","Design review given; every member spoke","Feedback cards collected","Two or three changes chosen on the importance–difficulty matrix"],
+ early:["Write three questions for a mentor or an engineer about your design.","Sketch two ways to fix your biggest test failure."],
+ days:[
+  {date:"2027-01-06", t:"Re-entry and prepare the review", steps:[["solo",10,"Reread the test log. Write the one change you’d make and why."],["team",25,"Build a 5-minute design review: a few slides or a poster, the printed v1 and the test log. Each person prepares their part."]],
+   r:{pm:"Prepare the test evidence: what passed, what failed and why.",
+      ur:"Prepare the end user, the need, your insights and the How Might We question.",
+      ld:"Prepare the path from sketches to the Fusion model to the printed v1.",
+      vc:"Prepare next steps for v2 and edit a 20-second test clip to show."},
+   done:"Review ready; each person knows their part."},
+  {date:"2027-01-07", t:"Design review", steps:[["team",5,"Final rehearsal."],["team",22,"Each team presents for 5 minutes. Every person presents their part."],["class",8,"Gallery walk with feedback cards."]],
+   r:{pm:"Present the test evidence and keep your team on time.",
+      ur:"Present the end user and the need.",
+      ld:"Present sketches, the model and v1.",
+      vc:"Present next steps, take questions and collect the feedback cards."},
+   mentor:"If mentors are confirmed: they join by video call or watch the recording and send feedback.",
+   done:"Review given; feedback cards in the team folder."},
+  {date:"2027-01-08", t:"Choose what changes", steps:[["solo",5,"Read the feedback cards. Write the one you agree with most."],["team",20,"Put every suggested change on an importance–difficulty matrix. Choose the two or three that matter most."],["class",7,"Faith connection: Feedback is a gift."],["solo",8,"Friday check-in."]],
+   r:{pm:"Write the change list with one owner for each change.",
+      ur:"Check through Mrs. Wright that the changes match what the end user needs.",
+      ld:"Open v1 in Fusion and save it as v2. Plan which features change.",
+      vc:"Watch the Share Your Story overview video and choose a narration style on page 20."},
+   done:"Change list with owners."}
+ ]},
+{n:11, title:"Revise and Reprint", range:"Jan 11 – 15", start:"2027-01-11", end:"2027-01-15",
+ toolkit:"07 Test + Iterate", pages:"16–17",
+ graded:[["solo","Participation"],["solo","Iteration quiz (Quiz)"]],
+ faith:{lens:"Fall", truth:"Faithful work keeps going.", story:"Digging through a roof was hard, messy work, and the friends kept going until the opening was big enough (Mark 2:4).", verse:"In all toil there is profit, but mere talk tends only to poverty.", ref:"Proverbs 14:23 (ESV)", q:"Redesigning is hard, tiring work. How do we keep going without losing humility or giving up?", live:"Finish one task this week that you’ve been putting off."},
+ ms:["Every teammate modeled one change","v2 handed in Monday","v2 tested and compared with v1","v3 changes chosen and v3 handed in Thursday","Bill of materials started and storyboard drafted"],
+ early:["Add a fillet or shell to a copy of your model and predict the change in volume before you measure it.","Help another team run their v2 test."],
+ days:[
+  {date:"2027-01-11", t:"Revise and hand in v2", steps:[["solo",35,"Each person models the change they own as a feature variation in the team project."],["team",10,"The Lead Designer merges the chosen variations. Export and hand in v2."]],
+   r:{pm:"Model your change, then slice v2, record time and grams, and hand it in.",
+      ur:"Model your change and check it against the criteria.",
+      ld:"Model your change, then merge the variations into v2.",
+      vc:"Model your change and screen-record a before and after."},
+   done:"v2 handed in."},
+  {date:"2027-01-12", t:"Test v2", steps:[["solo",5,"Write one thing v2 should do better than v1."],["team",40,"Run the same tests as v1. Log Iteration 2 on page 16 and compare."]],
+   r:{pm:"Keep the Iteration 2 log.",
+      ur:"Run the test with the end user.",
+      ld:"Measure fit and check print quality.",
+      vc:"Film v1 and v2 side by side."},
+   done:"Iteration 2 logged in every workbook."},
+  {date:"2027-01-13", t:"Quiz and plan v3", steps:[["solo",20,"Iteration quiz."],["team",15,"Decide the final changes for v3."]],
+   r:{pm:"Post the v3 print plan; make sure the printer is free Thursday night.",
+      ur:"Write the Iteration 2 summary and why v3 changes what it does.",
+      ld:"List the exact features and dimensions that change in v3.",
+      vc:"Sketch storyboard scenes 1–4 on page 21."},
+   done:"v3 change list."},
+  {date:"2027-01-14", t:"Build and hand in v3", steps:[["team",35,"Make the final changes in Fusion, save v3 and hand it in by the end of class."]],
+   r:{pm:"Slice and hand in v3.",
+      ur:"Check v3 against every criterion before export.",
+      ld:"Make the final changes and export v3.",
+      vc:"Plan storyboard scenes 5–12 and assign three scenes to each teammate."},
+   done:"v3 handed in."},
+  {date:"2027-01-15", t:"Final product pages and story planning", steps:[["solo",10,"Each person sketches the three storyboard scenes they were assigned (pages 21–22)."],["team",20,"Work on your role task while v3 prints."],["class",7,"Faith connection: Faithful work keeps going."],["solo",8,"Friday check-in."]],
+   r:{pm:"Start the bill of materials and assembly instructions (multi-part products) or the submission checklist on page 23.",
+      ur:"Lead The Final Product pages 18–19: name, summary and five key features.",
+      ld:"Set up the Rendering workspace (Fusion workbook pp. 105–106).",
+      vc:"Put the 12 scenes in order and write the shot list."},
+   done:"Storyboard and final product pages drafted."}
+ ]},
+{n:12, title:"Final Prototype", range:"Jan 19 – 22", start:"2027-01-19", end:"2027-01-22",
+ toolkit:"07 Test + Iterate, 08 Share Your Story", pages:"17–22",
+ graded:[["solo","Participation"],["team","Final prototype test: PrintLab “making a product” plus written part (Test)"]],
+ faith:{lens:"Restoration", truth:"Every person’s story is worth telling.", story:"Jesus saw the friends’ faith and healed the man. He picked up his own mat and walked out in front of everyone (Mark 2:5–12).", verse:"Open your mouth for the mute.", ref:"Proverbs 31:8 (ESV)", q:"How do we tell our end user’s story with dignity and honesty, so people who cannot speak for themselves are heard?", live:"Speak up for someone this week who usually isn’t heard."},
+ ms:["v3 tested with the end user and logged as Iteration 3","High-resolution render and product photo","Bill of materials and assembly instructions (multi-part products only)","All storyboard scenes filmed","Final prototype evaluated"],
+ early:["Draw a simple exploded view for your assembly instructions.","Capture behind-the-scenes photos for the video."],
+ days:[
+  {date:"2027-01-19", t:"Test v3", steps:[["solo",5,"Write one improvement and one remaining problem."],["team",40,"Test v3 with the end user. Log Iteration 3 on page 17. Film it."]],
+   r:{pm:"Keep the Iteration 3 log.",
+      ur:"Run the test and interview the end user about the final design.",
+      ld:"Measure and photograph the final product (high-quality image for submission).",
+      vc:"Film the test and the end user’s reaction."},
+   done:"Iteration 3 logged."},
+  {date:"2027-01-20", t:"Render and bill of materials", steps:[["team",35,"Work on your role task."]],
+   r:{pm:"Finish the bill of materials and assembly instructions (or the page 23 checklist).",
+      ur:"Finish The Final Product pages 18–19.",
+      ld:"Render a high-resolution image in the Rendering workspace.",
+      vc:"Film storyboard scenes that don’t need the end user."},
+   mentor:"If mentors are confirmed: send the render for one round of feedback.",
+   done:"Render and bill of materials done."},
+  {date:"2027-01-21", t:"Film", steps:[["team",35,"Film the remaining storyboard scenes. Everyone appears or narrates at least once."]],
+   r:{pm:"Check every scene against the shot list.",
+      ur:"Record the end user interview segment (if consent is on file).",
+      ld:"Film a 20-second turntable of the Fusion model.",
+      vc:"Direct the shoot and log every clip."},
+   done:"All scenes filmed."},
+  {date:"2027-01-22", t:"Final prototype test", steps:[["solo",15,"Final prototype test (written part)."],["team",15,"Final prototype evaluation: function, comfort, appearance and how it was made."],["class",7,"Faith connection: Every person’s story is worth telling."],["solo",8,"Friday check-in."]],
+   r:{pm:"Complete the evaluation matrix.",
+      ur:"Add the end user’s own words to the evaluation.",
+      ld:"Upload the render and photo to the team folder.",
+      vc:"Back up and label all clips."},
+   done:"Final prototype evaluated."}
+ ]},
+{n:13, title:"Tell the Story", range:"Jan 25 – 29", start:"2027-01-25", end:"2027-01-29",
+ toolkit:"08 Share Your Story", pages:"20–23",
+ graded:[["solo","Participation"],["team","Submission test: PrintLab, all six dimensions (Test)"],["solo","File 1.4.6 brief constructed response"]],
+ faith:{lens:"Restoration", truth:"Do it all for His glory.", story:"Everyone was amazed and glorified God. They said they had never seen anything like it (Mark 2:12).", verse:"And whatever you do, in word or deed, do everything in the name of the Lord Jesus, giving thanks to God the Father through him.", ref:"Colossians 3:17 (ESV)", q:"How has this project changed the way you see your work and your neighbors?", live:"Write a thank-you note to your end user."},
+ ms:["Rough cut done","Rough cut reviewed by another team","Final video 2–4 minutes with a shareable link","Fusion share link and license decision","Consent forms scanned","Submission form sent","Showcase done"],
+ early:["Add captions to your video.","Write the open-source description for your design.","Read a career on the Careers tab."],
+ days:[
+  {date:"2027-01-25", t:"Rough cut", steps:[["team",45,"Build the rough cut while teammates write and record narration."]],
+   r:{pm:"Scan consent forms and work through the checklist on page 23.",
+      ur:"Write the narration script: the end user’s story, honest and respectful.",
+      ld:"Generate the Fusion share link.",
+      vc:"Assemble the rough cut in your editor."},
+   done:"Rough cut exists."},
+  {date:"2027-01-26", t:"Peer review", steps:[["pair",15,"Swap rough cuts: Team 1 with Team 2, Team 3 with Team 4. Give two strengths and two fixes."],["team",30,"Revise."]],
+   r:{pm:"Check the video against “telling the story” on the rubric.",
+      ur:"Record the voice-over.",
+      ld:"Explain model consent to the team and decide whether to share the design open-source.",
+      vc:"Fix pacing and keep the video between 2 and 4 minutes."},
+   done:"Revised cut."},
+  {date:"2027-01-27", t:"Final edit and submit", steps:[["team",35,"Export the final video, make the link and submit through the online form in the Share Your Story toolkit."]],
+   r:{pm:"Submit the online form with every item attached.",
+      ur:"Lead the Challenge Reflection on page 23; everyone writes their own.",
+      ld:"Add the image and share link to the form.",
+      vc:"Export, upload and test the shareable link."},
+   done:"Entry submitted."},
+  {date:"2027-01-28", t:"Showcase", steps:[["class",35,"Each team plays its video, shows the product and answers questions."]],
+   r:{pm:"Introduce the team and the end user.",
+      ur:"Answer questions about the end user and testing.",
+      ld:"Answer questions about the model and printing.",
+      vc:"Play the video and answer questions about the story."},
+   done:"Showcase done."},
+  {date:"2027-01-29", t:"Reflect", steps:[["solo",30,"File 1.4.6 brief constructed response and the written submission test."],["class",7,"Faith connection: Do it all for His glory."],["solo",8,"Friday check-in."]],
+   r:{pm:"Close out the team folder.",ur:"Thank the end user (through Mrs. Wright).",ld:"Archive final Fusion files.",vc:"Archive footage and the final video."},
+   done:"Unit complete."}
+ ]}
+];
+
+const STANDARDS = [
+ ["1.1","Communicate effectively through writing, speaking, listening and reading","7–13","Video, design review, workbook","Taught and assessed"],
+ ["1.2","Demonstrate creativity by asking challenging questions","8","How Might We; idea generation","Taught and assessed"],
+ ["1.3","Exhibit critical thinking and problem solving","7–12","Empathy research, test logs, iteration","Taught and assessed"],
+ ["1.5","Work independently and apply teamwork skills","7–13","Team roles; own workbook; participation","Taught and assessed"],
+ ["2.4","Design, build and evaluate prototypes","8–12","v1 to v3 prototypes","Partial"],
+ ["5.1","Recognize hazards in a workplace (for example, 3D printing)","2","Printer safety; Week 2 quiz","Partial"],
+ ["5.5","Demonstrate safe laboratory procedures","2–4, 8–12","Printer and shared-equipment routines","Taught and assessed"],
+ ["6.1","Safely operate tools and equipment","2, 4, 8–12","Slicing and printing on the P1S","Taught and assessed"],
+ ["7.1","Concept sketching: proportion, clarity, annotation","1, 8","Sketching test; concept sketches","Taught and assessed"],
+ ["7.2","Spatial visualization: orthographic and isometric","1","Sketching test; File 1.4.2","Taught and assessed"],
+ ["7.3","Engineering drawing standards and conventions","1, 6","Conventions; Drawings workspace","Partial"],
+ ["7.4","Interpret and modify technical drawings","6","Fusion skills check","Taught and assessed"],
+ ["7.5","Create 2D and 3D drawings and models in CAD","3–6, 8–12","Fusion files; skills check; v1 to v3","Taught and assessed"],
+ ["8.1","Apply mathematical concepts to engineering problems","2, 5","Area, surface area, volume; File 1.4.3","Taught and assessed"],
+ ["8.4","Dimensional analysis and unit consistency","3–5","Millimeters; hand versus Fusion volume","Partial"],
+ ["12.1","Use an engineering design notebook","1–13","EDJ and each student’s Make:able workbook","Taught and assessed"],
+ ["12.2","Construct and communicate an engineering problem","7–8","Empathy findings; How Might We","Taught and assessed"],
+ ["12.3","Technical research to develop solutions within criteria and constraints","5, 7–8","File 1.4.4; empathy research; criteria","Taught and assessed"],
+ ["12.5","Optimize a design with sketches, prototypes and models","8–12","v1 to v3 prototypes","Taught and assessed"],
+ ["12.6","Test and evaluate design solutions","9–12","Test logs; design review","Taught and assessed"],
+ ["12.7","Use science and math to justify design decisions","5, 11","Mathematical model; test data","Taught and assessed"],
+ ["12.8","Finalize and communicate the design process","12–13","Video, render, share link, submission","Taught and assessed"],
+ ["13.5","Teamwork, leadership and project management","7–13","Team roles; participation","Taught and assessed"],
+ ["13.9","Project management techniques: teamwork and time","8–13","Print schedule; deadlines","Partial"]
+];
+const EARLY_WEEKS = [
+ ["1","See It, Sketch It","Oct 12–16","Files 1.4.1–1.4.2; Presentations 1.4.1–1.4.3","Sketching test (Test)"],
+ ["2","From Model to Machine","Oct 19–23","FDM and safety; slicer lab; area and volume (File 1.4.3); Make:able registration","Printing and slicing quiz"],
+ ["3","Fusion I: The Donut","Oct 26–30","Fusion interface; Classic Donut (workbook pp. 6–29)","Fusion UI and Donut quiz"],
+ ["4","Fusion II: Print Your First Design","Nov 2–6","Brick Ring; export, slice, print; Emoji Face (pp. 30–47)","Brick Ring and Emoji Face quiz"],
+ ["5","Fusion III: Design Intent and the Brief","Nov 9–13","Carabiner (pp. 66–80); File 1.4.4 in Fusion","Design brief (Test)"],
+ ["6","Fusion IV: Parts That Move","Nov 16–20","Finger Surfboard; Pizza Cutter; Drawings workspace; File 1.4.5","Fusion skills check (Test)"]
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const parse = s => {const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today = new Date(); today.setHours(0,0,0,0);
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const todayISO = iso(today);
+const fmt = s => parse(s).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+const msState = n => store.get("mk2_ms_w"+n,[]);
+const msCount = w => {const s=msState(w.n);return w.ms.filter((_,i)=>s[i]).length};
+
+function locate(){
+  for(const w of WEEKS) for(let i=0;i<w.days.length;i++) if(w.days[i].date===todayISO) return {w,i,kind:"today"};
+  for(const w of WEEKS) for(let i=0;i<w.days.length;i++) if(w.days[i].date>todayISO) return {w,i,kind:"next"};
+  return {w:WEEKS[WEEKS.length-1],i:null,kind:"after"};
+}
+const LOC = locate();
+
+/* ---------- hero ---------- */
+function renderNext(){
+  const {w,i,kind}=LOC, d=i!==null?w.days[i]:null;
+  $("#nextBox").innerHTML = kind==="today" ? `<b>Today: Week ${w.n}, Day ${i+1}.</b> ${d.t}`
+    : kind==="next" ? `<b>Next class: ${fmt(d.date)}.</b> Week ${w.n}, Day ${i+1}: ${d.t}`
+    : `<b>Unit complete.</b> Thank you for serving your end user well.`;
+  $("#goToday").addEventListener("click",()=>store.set("mk2_week",w.n));
+}
+function renderPicker(){
+  const cur=store.get("mk2_role","all"), sel=$("#roleSel");
+  sel.innerHTML=ROLE_OPTS.map(([k,l])=>`<option value="${k}" ${k===cur?"selected":""}>${l}</option>`).join("");
+  const apply=k=>{document.body.dataset.role=k; const o=ROLE_OPTS.find(x=>x[0]===k); $("#roleSwatch").style.background=o[2]||"transparent"};
+  apply(cur);
+  sel.addEventListener("change",()=>{store.set("mk2_role",sel.value); apply(sel.value)});
+}
+
+/* ---------- hub ---------- */
+function renderTheme(){
+  $("#themeBox").innerHTML=`<svg class="roof" viewBox="0 0 84 84" aria-hidden="true">
+    <path d="M6 40 L42 12 L78 40" fill="none" stroke="var(--orange)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="16" y="40" width="52" height="34" rx="3" fill="none" stroke="var(--ink)" stroke-width="4"/>
+    <rect x="35" y="24" width="14" height="10" fill="var(--teal)"/>
+    <path d="M42 30 V58" stroke="var(--teal)" stroke-width="3" stroke-dasharray="3 3"/>
+    <rect x="30" y="58" width="24" height="6" rx="2" fill="var(--magenta)"/></svg>
+    <div><h3>Our theme: ${THEME.title}</h3><p>${THEME.intro}</p><p class="vs">“${THEME.verse}” ${THEME.ref}</p></div>`;
+}
+function renderStops(){
+  $("#stops").innerHTML=WEEKS.map(w=>{
+    const c=msCount(w), t=w.ms.length;
+    const now=LOC.w.n===w.n && LOC.kind!=="after";
+    return `<a class="stop ${c===t?"done":""} ${now?"now":""}" href="#weeks" data-week="${w.n}">
+      <div class="wk">Week ${w.n}</div><div class="nm">${w.title}</div><div class="dt">${w.range}</div>
+      <div class="bar" aria-label="${c} of ${t} milestones"><i style="width:${Math.round(100*c/t)}%"></i></div></a>`;
+  }).join("");
+  placeRedline();
+}
+function placeRedline(){
+  const stops=[...document.querySelectorAll(".stop")], line=$("#redline");
+  if(!stops.length || !stops[0].offsetParent) return;
+  const track=$(".track").getBoundingClientRect(); let x=null;
+  for(let k=0;k<WEEKS.length;k++){
+    const w=WEEKS[k], r=stops[k].getBoundingClientRect(), s=parse(w.start), e=parse(w.end); e.setDate(e.getDate()+1);
+    if(today>=s && today<e){x=r.left-track.left+r.width*((today-s)/(e-s)); break}
+    if(today<s){x=r.left-track.left-4; break}
+  }
+  if(x===null) x=stops[stops.length-1].getBoundingClientRect().right-track.left+2;
+  line.hidden = stops[0].getBoundingClientRect().top!==stops[stops.length-1].getBoundingClientRect().top;
+  line.style.left=x+"px";
+}
+
+/* ---------- roles ---------- */
+function renderRoles(){
+  $("#roleCards").innerHTML=Object.entries(ROLES).map(([k,r])=>`
+    <article class="rolecard ${k}"><h3>${r.name}</h3><p class="one">${r.one}</p>
+      <strong>You own</strong><ul>${r.owns.map(o=>`<li>${o}</li>`).join("")}</ul>
+      <p class="not">${r.not}</p><p class="backup">${r.backup}</p></article>`).join("");
+}
+
+/* ---------- weeks ---------- */
+const minutesFor = d => {if(!d) return ""; const m=CONFIG.minutes[parse(d).getDay()]; return m?m+" min":""};
+function renderWeekChips(sel){
+  $("#wkChips").innerHTML=WEEKS.map(w=>`<button class="wkchip" data-week="${w.n}" aria-pressed="${w.n===sel}">Week ${w.n}</button>`).join("");
+}
+function faithBox(f){
+  return `<aside class="faith"><div class="lens">${THEME.title} &nbsp;|&nbsp; ${f.lens}</div>
+    <div class="truth">Daily Truth: ${f.truth}</div>
+    <p class="story">${f.story}</p>
+    <blockquote>“${f.verse}”</blockquote><div class="ref">${f.ref}</div>
+    <div class="q"><b>Think about it:</b> ${f.q}</div>
+    <div class="live"><b>Live it out:</b> ${f.live}</div></aside>`;
+}
+function renderWeek(n){
+  const w=WEEKS.find(x=>x.n===n)||WEEKS[0], s=msState(w.n);
+  $("#weekOut").innerHTML=`
+  <div class="wkhead"><div>
+      <h2>Week ${w.n}: ${w.title}</h2><div class="meta">${w.range}</div>
+      <ul class="facts">
+        <li><b>Toolkit:</b> ${w.toolkit}</li>
+        <li><b>Workbook pages:</b> ${w.pages}</li>
+        <li><b>Graded this week:</b> ${w.graded.map(([m,t])=>`<span style="display:block;margin-top:4px"><span class="tag ${m}">${MODE[m]}</span>${t}</span>`).join("")}</li>
+      </ul>
+      <div class="ms"><h3>Team milestones</h3>
+        ${w.ms.map((m,i)=>`<label><input type="checkbox" data-i="${i}" ${s[i]?"checked":""}><span>${m}</span></label>`).join("")}
+        <p class="small">Checkmarks save in this browser only. Mrs. Wright checks the workbooks.</p></div>
+    </div>${faithBox(w.faith)}</div>
+  <div class="days">${w.days.map((d,i)=>`
+    <article class="day ${d.date===todayISO?"today":""}" id="w${w.n}d${i+1}">
+      <div class="dayhead"><span class="dl">Day ${i+1}</span>
+        <span class="dd">${fmt(d.date)} | ${minutesFor(d.date)}</span>
+        ${d.date===todayISO?'<span class="today-flag">Today</span>':""}<span class="tt">${d.t}</span></div>
+      <div class="daybody">
+        <ul class="steps">${d.steps.map(([m,min,txt])=>`<li><span class="min">${min} min</span><span><span class="tag ${m}">${MODE[m]}</span>${txt}</span></li>`).join("")}</ul>
+        <div class="tasks">${Object.keys(ROLES).map(k=>`<div class="task ${k}"><b>${ROLES[k].name}</b>${d.r[k]}</div>`).join("")}</div>
+        ${d.mentor?`<p class="done-when mentor">${d.mentor}</p>`:""}
+        <p class="done-when"><b>Done when:</b> ${d.done}</p>
+        ${d.early?`<div class="ef"><b>Early finishers:</b> ${d.early}</div>`:""}
+      </div></article>`).join("")}</div>`;
+  $("#weekOut").querySelectorAll(".ms input").forEach(cb=>cb.addEventListener("change",()=>{
+    const st=msState(w.n); st[+cb.dataset.i]=cb.checked; store.set("mk2_ms_w"+w.n,st); renderStops();
+  }));
+}
+
+/* ---------- other tabs ---------- */
+function renderEarly(){
+  $("#earlyOut").innerHTML=WEEKS.map(w=>`<details ${LOC.w.n===w.n?"open":""}><summary>Week ${w.n}: ${w.title}</summary>
+    <ul>${w.early.map(e=>`<li>${e}</li>`).join("")}</ul></details>`).join("");
+}
+function renderDevos(){
+  $("#devos").innerHTML=`<div class="theme" style="margin-bottom:14px">${$("#themeBox").innerHTML}</div>`+
+    WEEKS.map(w=>`<details ${LOC.w.n===w.n?"open":""}><summary>Week ${w.n}: ${w.faith.truth}</summary>
+    <p><b>The story:</b> ${w.faith.story}</p><p>“${w.faith.verse}” ${w.faith.ref}</p>
+    <p><b>Think about it:</b> ${w.faith.q}</p><p><b>Live it out:</b> ${w.faith.live}</p></details>`).join("");
+  $("#formLink").innerHTML = CONFIG.checkinFormUrl
+    ? `<a class="btn alt" href="${CONFIG.checkinFormUrl}" target="https://docs.google.com/forms/d/1NlBAY9NZXyr4HA_ZKdu7LL0LevWGSIERXx3HiyT4UC0/edit" rel="noopener">Open the check-in form</a>`
+    : `<span class="small">The check-in form link is posted in Google Classroom.</span>`;
+}
+function renderUnitPlan(){
+  $("#stdTable").innerHTML=`<tr><th>Standard</th><th>Focus</th><th>Weeks</th><th>Evidence</th><th>Coverage</th></tr>`+
+    STANDARDS.map(r=>`<tr><td>STEM-FET-${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+  const rows=EARLY_WEEKS.map(r=>`<tr><td>Week ${r[0]}: ${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>Participation; ${r[4]}</td></tr>`).join("")+
+    WEEKS.map(w=>`<tr><td>Week ${w.n}: ${w.title}</td><td>${w.range}</td><td>${w.days.map(d=>d.t).join("; ")}</td><td>${w.graded.map(g=>g[1]).join("; ")}</td></tr>`).join("");
+  $("#step4").innerHTML=`<tr><th>Week</th><th>Dates</th><th>Lesson activities</th><th>Assessment</th></tr>`+rows;
+}
+
+/* ---------- routing ---------- */
+const VIEWS=["hub","roles","weeks","early","checkin","rubrics","careers","missed","teacher"];
+function route(){
+  const h=(location.hash||"#hub").slice(1), v=VIEWS.includes(h)?h:"hub";
+  VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
+  if(v==="weeks"){const n=store.get("mk2_week",LOC.w.n); renderWeekChips(n); renderWeek(n);
+    const t=document.querySelector(".day.today"); if(t) setTimeout(()=>t.scrollIntoView({block:"start"}),0); else window.scrollTo(0,0);}
+  else window.scrollTo(0,0);
+  if(v==="hub") requestAnimationFrame(placeRedline);
+}
+
+renderNext(); renderPicker(); renderTheme(); renderStops(); renderRoles(); renderEarly(); renderDevos(); renderUnitPlan();
+$("#stops").addEventListener("click",e=>{const s=e.target.closest(".stop"); if(s) store.set("mk2_week",+s.dataset.week)});
+$("#wkChips").addEventListener("click",e=>{const b=e.target.closest(".wkchip"); if(!b) return; const n=+b.dataset.week; store.set("mk2_week",n); renderWeekChips(n); renderWeek(n)});
+window.addEventListener("hashchange",route); window.addEventListener("resize",placeRedline);
+route();
+</script>
+</body>
+</html>
